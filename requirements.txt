@@ -1,0 +1,27 @@
+# Phase 1 training pipeline dependencies.
+# Pinned to versions that provide prebuilt wheels for Python 3.11–3.13 (CPU).
+# These same versions are reused by the FastAPI backend in Phase 2 so the model
+# loads identically in the deployment container.
+torch==2.6.0
+torchvision==0.21.0
+numpy==2.1.3
+Pillow==11.1.0
+scikit-learn==1.6.1
+matplotlib==3.10.0
+tqdm==4.67.1
+# Primary automated dataset source (anonymous pull of kmader/mias-mammography).
+kagglehub==1.0.1
+
+# --- Phase 2: FastAPI backend ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pydicom==3.0.1
+# Compressed-DICOM (JPEG) decoder plugins for pydicom. Prebuilt wheels exist on
+# Linux (our Docker/HF Spaces deploy target) but not for Python 3.13 on Windows,
+# so they are Linux-only here. Uncompressed DICOM + PNG/JPEG work without them.
+pylibjpeg==2.0.1; platform_system == "Linux"
+pylibjpeg-libjpeg==2.1.0; platform_system == "Linux"
+# dev/test
+pytest==8.3.4
+httpx==0.28.1

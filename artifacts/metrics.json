@@ -1,0 +1,93 @@
+{
+  "dataset": "mini-MIAS",
+  "task": "Malignant (positive) vs Benign/Normal (negative)",
+  "seed": 42,
+  "approach": "ROI patch-based (256px lesion-centered crops, one fixed size across classes to avoid scale leakage). Transfer learning: frozen ImageNet ResNet18 backbone + dropout(0.5)+linear head trained on cached features with 4 augmented copies per patch. Honest metrics from patient-grouped Stratified 5-fold CV; decision threshold from Youden's J on validation. Final model trained on all patches. Deployment: the backend tile-scans an uploaded whole mammogram and reports the most suspicious region.",
+  "level": "patch",
+  "patch_size_px": 256,
+  "totals": {
+    "patches": 507,
+    "malignant": 162,
+    "negative": 345
+  },
+  "cross_validation": {
+    "n_folds": 5,
+    "per_fold": [
+      {
+        "fold": 1,
+        "n_test": 103,
+        "threshold": 0.6421,
+        "accuracy": 0.6213592233009708,
+        "sensitivity_recall": 0.7222222222222222,
+        "specificity": 0.5671641791044776,
+        "roc_auc": 0.703150912106136
+      },
+      {
+        "fold": 2,
+        "n_test": 102,
+        "threshold": 0.6942,
+        "accuracy": 0.6470588235294118,
+        "sensitivity_recall": 0.47619047619047616,
+        "specificity": 0.7666666666666667,
+        "roc_auc": 0.7313492063492063
+      },
+      {
+        "fold": 3,
+        "n_test": 103,
+        "threshold": 0.6728,
+        "accuracy": 0.7087378640776699,
+        "sensitivity_recall": 0.5952380952380952,
+        "specificity": 0.7868852459016393,
+        "roc_auc": 0.6826697892271664
+      },
+      {
+        "fold": 4,
+        "n_test": 103,
+        "threshold": 0.7504,
+        "accuracy": 0.6990291262135923,
+        "sensitivity_recall": 0.37037037037037035,
+        "specificity": 0.8157894736842105,
+        "roc_auc": 0.5857699805068226
+      },
+      {
+        "fold": 5,
+        "n_test": 96,
+        "threshold": 0.8133,
+        "accuracy": 0.8229166666666666,
+        "sensitivity_recall": 0.26666666666666666,
+        "specificity": 0.9259259259259259,
+        "roc_auc": 0.6962962962962962
+      }
+    ],
+    "mean": {
+      "accuracy": 0.6998203407576623,
+      "sensitivity_recall": 0.4861375661375661,
+      "specificity": 0.7724862982565841,
+      "roc_auc": 0.6798472368971256
+    },
+    "std": {
+      "accuracy": 0.06953096913993527,
+      "sensitivity_recall": 0.1608150205779343,
+      "specificity": 0.11646222972248235,
+      "roc_auc": 0.04964792576209034
+    },
+    "pooled_out_of_fold": {
+      "roc_auc": 0.6442655215602077,
+      "accuracy": 0.6982248520710059,
+      "sensitivity_recall": 0.5246913580246914,
+      "specificity": 0.7797101449275362,
+      "confusion_matrix": {
+        "true_negative": 269,
+        "false_positive": 76,
+        "false_negative": 77,
+        "true_positive": 85
+      },
+      "note": "Each image classified at its own fold's validation threshold."
+    }
+  },
+  "final_model": {
+    "operating_threshold": 0.652610182762146,
+    "trained_on": "all 507 images (435 train / 72 val for selection)",
+    "val_auc": 0.8207282913165266
+  }
+}

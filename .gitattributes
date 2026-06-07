@@ -1,0 +1,2 @@
+# Store model weights via Git-LFS (required by Hugging Face for large files).
+*.pt filter=lfs diff=lfs merge=lfs -text

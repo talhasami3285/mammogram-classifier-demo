@@ -1,0 +1,22 @@
+# Keep the build context small. Note: do NOT ignore frontend/ source (stage 1
+# builds it), app/, or artifacts/model_mil.pt + deployment.json (copied in).
+.venv/
+.tools/
+data/
+frontend/node_modules/
+frontend/dist/
+**/__pycache__/
+*.pyc
+.git/
+.gitignore
+training/
+tests/
+samples/
+calibrate.py
+train_mil.py
+# Unused / heavy artifacts (only model_mil.pt + deployment.json are needed at runtime)
+artifacts/model.pt
+artifacts/metrics.json
+artifacts/roc_curve.png
+artifacts/confusion_matrix.png
+*.md

@@ -1,0 +1,64 @@
+{
+  "model": "model_mil.pt",
+  "method": "attention-MIL (gated) over frozen ResNet18 tile features",
+  "whole_image_threshold": 0.29356786608695984,
+  "calibrated_on": "322 whole mini-MIAS images, patient-grouped 5-fold CV",
+  "whole_image_metrics": {
+    "roc_auc_cv_mean": 0.5568253791740986,
+    "roc_auc_pooled_oof": 0.557977207977208,
+    "sensitivity_recall": 0.1346153846153846,
+    "specificity": 0.9185185185185185,
+    "accuracy": 0.7919254658385093,
+    "confusion_matrix": {
+      "true_negative": 248,
+      "false_positive": 22,
+      "false_negative": 45,
+      "true_positive": 7
+    },
+    "n_images": 322,
+    "n_malignant": 52
+  },
+  "per_fold": [
+    {
+      "fold": 1,
+      "n_test": 66,
+      "threshold": 0.0123,
+      "roc_auc": 0.5900826446280992,
+      "sensitivity_recall": 0.5454545454545454,
+      "specificity": 0.6
+    },
+    {
+      "fold": 2,
+      "n_test": 64,
+      "threshold": 0.0863,
+      "roc_auc": 0.6716791979949875,
+      "sensitivity_recall": 0.14285714285714285,
+      "specificity": 0.8947368421052632
+    },
+    {
+      "fold": 3,
+      "n_test": 64,
+      "threshold": 0.0017,
+      "roc_auc": 0.4565656565656566,
+      "sensitivity_recall": 0.7777777777777778,
+      "specificity": 0.2909090909090909
+    },
+    {
+      "fold": 4,
+      "n_test": 64,
+      "threshold": 0.1183,
+      "roc_auc": 0.5288461538461539,
+      "sensitivity_recall": 0.16666666666666666,
+      "specificity": 0.8461538461538461
+    },
+    {
+      "fold": 5,
+      "n_test": 64,
+      "threshold": 0.0211,
+      "roc_auc": 0.5369532428355959,
+      "sensitivity_recall": 0.23076923076923078,
+      "specificity": 0.8431372549019608
+    }
+  ],
+  "note": "Whole-image deployment metric via attention-MIL \u2014 replaces the earlier max-pool approach (which was ~chance because the max saturates on every breast)."
+}

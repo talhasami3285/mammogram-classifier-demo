@@ -1,0 +1,32 @@
+# Dataset (downloaded at runtime; not committed — large + redistribution terms)
+/data/
+
+# Unused patch model (44 MB). The deployed model is artifacts/model_mil.pt.
+/artifacts/model.pt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Node / frontend
+# (portable Node toolchain — local only)
+.tools/
+frontend/node_modules/
+# (build output — regenerated; built into the Docker image)
+frontend/dist/
+
+# Generated report figures (the committed PDF already embeds them)
+report/figures/
+
+# Secrets (keep .env.example tracked as the template)
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
