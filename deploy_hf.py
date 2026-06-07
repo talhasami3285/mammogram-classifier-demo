@@ -24,6 +24,20 @@ try:
 except Exception:
     pass
 
+# Hugging Face Spaces requires YAML front-matter in README.md (sdk, app_port, ...).
+# The GitHub README omits it so it renders cleanly, so we inject it for the Space.
+HF_FRONTMATTER = """---
+title: Mammogram Screening Aid
+emoji: 🩺
+colorFrom: blue
+colorTo: gray
+sdk: docker
+app_port: 7860
+pinned: false
+license: mit
+---
+"""
+
 # Files/dirs not needed in the Space (kept lean; Docker rebuilds the frontend).
 IGNORE = [
     ".venv/*", ".tools/*", "data/*", "**/node_modules/*", "frontend/dist/*",
@@ -64,6 +78,15 @@ def main() -> None:
         repo_id=repo_id,
         repo_type="space",
         commit_message="Add attention-MIL model weights (LFS)",
+    )
+    # Upload a README WITH the HF front-matter (the repo's README omits it for GitHub).
+    hf_readme = HF_FRONTMATTER + "\n" + (ROOT / "README.md").read_text(encoding="utf-8")
+    api.upload_file(
+        path_or_fileobj=hf_readme.encode("utf-8"),
+        path_in_repo="README.md",
+        repo_id=repo_id,
+        repo_type="space",
+        commit_message="Space README with required front-matter",
     )
     print(f"\nPushed. Space page:  https://huggingface.co/spaces/{repo_id}")
     print(f"Live app (after the build finishes):  https://{user}-{space}.hf.space")

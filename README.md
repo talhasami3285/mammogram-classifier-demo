@@ -1,14 +1,3 @@
----
-title: Mammogram Screening Aid
-emoji: 🩺
-colorFrom: blue
-colorTo: gray
-sdk: docker
-app_port: 7860
-pinned: false
-license: mit
----
-
 # Mammogram Screening Aid (Research Demo)
 
 A binary mammogram classifier — **Malignant vs Benign/Normal** — with a FastAPI
